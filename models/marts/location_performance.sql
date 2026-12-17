@@ -17,14 +17,14 @@ location_metrics as (
     select
         location_id,
 
-        count(distinct order_id) as total_orders,
-        count(distinct customer_id) as unique_customers,
-        sum(order_total) as total_revenue,
-        sum(tax_paid) as total_tax_collected,
-        sum(order_supply_cost) as total_supply_cost,
-        sum(order_gross_margin) as total_gross_margin,
-        avg(order_total) as avg_order_value,
-        avg(order_gross_margin) as avg_gross_margin_per_order,
+        cast(count(distinct order_id) as integer) as total_orders,
+        cast(count(distinct customer_id) as integer) as unique_customers,
+        cast(sum(order_total) as numeric(16, 2)) as total_revenue,
+        cast(sum(tax_paid) as numeric(16, 2)) as total_tax_collected,
+        cast(sum(order_supply_cost) as numeric(16, 2)) as total_supply_cost,
+        cast(sum(order_gross_margin) as numeric(16, 2)) as total_gross_margin,
+        cast(avg(order_total) as numeric(16, 2)) as avg_order_value,
+        cast(avg(order_gross_margin) as numeric(16, 2)) as avg_gross_margin_per_order,
         min(ordered_at) as first_order_at,
         max(ordered_at) as last_order_at
 
@@ -55,7 +55,7 @@ joined as (
 
         case
             when location_metrics.total_revenue > 0
-            then location_metrics.total_gross_margin / location_metrics.total_revenue
+            then cast(location_metrics.total_gross_margin / location_metrics.total_revenue as numeric(16, 4))
             else null
         end as gross_margin_pct
 

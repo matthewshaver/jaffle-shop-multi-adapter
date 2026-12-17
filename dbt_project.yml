@@ -26,11 +26,6 @@ vars:
 seeds:
   jaffle_shop:
     +schema: raw
-    discount_config:
-      +column_types:
-        min_order_total: float
-        max_order_total: float
-        discount_pct: float
 
 models:
   jaffle_shop:
@@ -53,6 +48,7 @@ models:
         select: ["ACCOUNTADMIN"]
       +post-hook:
         - "{{ log('Model ' ~ this ~ ' finished building.', info=True) }}"
+      +packages: ["pandas"]
 
 snapshots:
   jaffle_shop:
