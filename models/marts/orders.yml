@@ -36,22 +36,22 @@ models:
           name: customer
       - name: subtotal_cents
         description: Pre-tax order subtotal in cents.
-        data_type: number
+        data_type: number(38, 0)
       - name: tax_paid_cents
         description: Tax paid in cents.
-        data_type: number
+        data_type: number(38, 0)
       - name: order_total_cents
         description: Total order amount in cents.
-        data_type: number
+        data_type: number(38, 0)
       - name: subtotal
         description: Pre-tax order subtotal in dollars.
-        data_type: number
+        data_type: number(16, 2)
       - name: tax_paid
         description: Tax paid in dollars.
-        data_type: number
+        data_type: number(16, 2)
       - name: order_total
         description: "{{ doc('order_total') }}"
-        data_type: number
+        data_type: number(16, 2)
         dimension:
           type: categorical
           name: order_total_dim
@@ -63,19 +63,19 @@ models:
         granularity: day
       - name: order_cost
         description: The sum of supply expenses to fulfill the order.
-        data_type: number
+        data_type: number(16, 2)
       - name: order_items_subtotal
         description: Sum of product prices for all items in the order.
-        data_type: number
+        data_type: number(16, 2)
       - name: count_food_items
         description: Number of food items in the order.
-        data_type: number
+        data_type: number(38, 0)
       - name: count_drink_items
         description: Number of drink items in the order.
-        data_type: number
+        data_type: number(38, 0)
       - name: count_order_items
         description: Total number of items in the order.
-        data_type: number
+        data_type: number(38, 0)
       - name: is_food_order
         description: A boolean indicating if this order included any food items.
         data_type: boolean
@@ -88,7 +88,7 @@ models:
           type: categorical
       - name: customer_order_number
         description: The sequential order number for this customer (1 = first order).
-        data_type: number
+        data_type: number(38, 0)
 
         dimension:
           type: categorical

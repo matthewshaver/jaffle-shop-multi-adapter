@@ -9,6 +9,7 @@ models:
       group: marketing
       access: public
       tags: ["python", "segmentation"]
+      packages: ["pandas"]
     columns:
       - name: customer_id
         description: "{{ doc('customer_id') }}"

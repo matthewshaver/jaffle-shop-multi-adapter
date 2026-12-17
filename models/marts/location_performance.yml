@@ -30,28 +30,28 @@ models:
         data_type: float
       - name: total_orders
         description: Total number of orders placed at this location.
-        data_type: number
+        data_type: number(38, 0)
       - name: unique_customers
         description: Total number of distinct customers who have ordered at this location.
-        data_type: number
+        data_type: number(38, 0)
       - name: total_revenue
         description: Sum of all order totals (pre-tax) placed at this location.
-        data_type: number
+        data_type: number(16, 2)
       - name: total_tax_collected
         description: Sum of all tax paid across orders at this location.
-        data_type: number
+        data_type: number(16, 2)
       - name: total_supply_cost
         description: Sum of supply costs for all orders at this location.
-        data_type: number
+        data_type: number(16, 2)
       - name: total_gross_margin
         description: total_revenue minus total_supply_cost.
-        data_type: number
+        data_type: number(16, 2)
       - name: avg_order_value
         description: Average order total at this location.
-        data_type: number
+        data_type: number(16, 2)
       - name: avg_gross_margin_per_order
         description: Average gross margin per order at this location.
-        data_type: number
+        data_type: number(16, 2)
       - name: first_order_at
         description: Timestamp of the first order placed at this location.
         data_type: timestamp_ntz
@@ -66,7 +66,7 @@ models:
         granularity: day
       - name: gross_margin_pct
         description: Gross margin as a percentage of total revenue.
-        data_type: number
+        data_type: number(16, 4)
 
     semantic_model:
       enabled: true
