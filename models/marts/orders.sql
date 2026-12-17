@@ -17,21 +17,21 @@ order_items_summary as (
     select
         order_id,
 
-        sum(supply_cost) as order_cost,
-        sum(product_price) as order_items_subtotal,
-        count(order_item_id) as count_order_items,
-        sum(
+        cast(sum(supply_cost) as numeric(16, 2)) as order_cost,
+        cast(sum(product_price) as numeric(16, 2)) as order_items_subtotal,
+        cast(count(order_item_id) as integer) as count_order_items,
+        cast(sum(
             case
                 when is_food_item then 1
                 else 0
             end
-        ) as count_food_items,
-        sum(
+        ) as integer) as count_food_items,
+        cast(sum(
             case
                 when is_drink_item then 1
                 else 0
             end
-        ) as count_drink_items
+        ) as integer) as count_drink_items
 
     from order_items
 
@@ -65,10 +65,10 @@ customer_order_count as (
     select
         *,
 
-        row_number() over (
+        cast(row_number() over (
             partition by customer_id
             order by ordered_at asc
-        ) as customer_order_number
+        ) as integer) as customer_order_number
 
     from compute_booleans
 
