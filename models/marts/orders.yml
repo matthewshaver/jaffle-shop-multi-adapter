@@ -4,6 +4,10 @@ models:
     config:
       group: finance
       access: public
+      # Iceberg / Lake Compute (disabled): when building on both Snowflake and
+      # DuckDB, disable the contract (engine-specific type names differ):
+      # contract:
+      #   enforced: false
       contract:
         enforced: true
     data_tests:

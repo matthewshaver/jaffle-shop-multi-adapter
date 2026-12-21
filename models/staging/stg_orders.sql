@@ -1,3 +1,7 @@
+{# Iceberg / Lake Compute (disabled)
+{{ config(materialized='table', catalog_name='horizon_catalog', alias='STG_ORDERS') }}
+#}
+
 with
 
 source as (
