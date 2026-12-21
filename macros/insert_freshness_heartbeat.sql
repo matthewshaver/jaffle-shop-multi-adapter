@@ -9,6 +9,9 @@
         Only runs in non-CI environments to avoid polluting test schemas.
     #}
 
+    {# Iceberg / Lake Compute (disabled): also skip on duckdb, where the raw Snowflake source isn't attached.
+    {% if target.name not in ('ci', 'dev', 'duckdb') %}
+    #}
     {% if target.name not in ('ci', 'dev') %}
 
         {% set heartbeat_id = 'HEARTBEAT-' ~ modules.datetime.date.today().strftime('%Y%m%d') %}

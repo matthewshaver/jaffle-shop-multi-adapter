@@ -19,6 +19,10 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+# Iceberg / Lake Compute (disabled)
+# flags:
+#   use_catalogs_v2: true
+
 vars:
   truncate_timespan_to: "{{ dbt.cast(dbt.current_timestamp(), 'datetime') }}"
   "dbt_date:time_zone": "America/Los_Angeles"
